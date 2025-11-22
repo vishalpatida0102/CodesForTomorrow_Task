@@ -23,7 +23,7 @@ refreshToken.post('/refreshtoken',async(req,res)=>{
         if(!user || user.refreshTokens!==refreshToken){
             return res.status(403).json({message:"Invalid Refresh Token"});
         }   
-        const newAccessToken=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:process.env.EXPIRES_IN});
+        const newAccessToken=jwt.sign({id:user._id},process.env.JWT_SECRET || "vishal@123",{expiresIn:process.env.EXPIRES_IN || '60s'});
 
         res.status(200).json({accessToken:newAccessToken,expiresIn:process.env.EXPIRES_IN});
     }

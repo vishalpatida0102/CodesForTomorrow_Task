@@ -17,8 +17,8 @@ loginRouter.post('/login',async(req,res)=>{
         if(!isPasswordValid){
             return res.status(400).json({message:"Invalid username or password"});
         }
-        const accessToken=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:process.env.EXPIRES_IN});
-        const refreshToken=jwt.sign({id:user._id},process.env.REFRESH_SECRET,{expiresIn: process.env.REFRESH_EXPIRES_IN});
+        const accessToken=jwt.sign({id:user._id},process.env.JWT_SECRET || "vishal@123",{expiresIn:process.env.EXPIRES_IN || '60s'});
+        const refreshToken=jwt.sign({id:user._id},process.env.REFRESH_SECRET || "vishal@456",{expiresIn: process.env.REFRESH_EXPIRES_IN || '7d'});
 
         user.refreshTokens=refreshToken;
         await user.save();  
